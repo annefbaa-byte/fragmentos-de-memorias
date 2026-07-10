@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sistema — Fragmentos de Memórias</title>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon/favicon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/favicon/favicon-192.png">
+<link rel="apple-touch-icon" href="assets/favicon/favicon-192.png">
+<link rel="shortcut icon" href="assets/favicon/favicon.ico">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body class="sistema-page">
+
+<a class="flow-back" href="index.html">← Fragmentos de Memórias</a>
+
+<div class="flow-dots" id="flowDots">
+  <button class="flow-dot" data-i="0" aria-label="Etapa 1"></button>
+  <button class="flow-dot" data-i="1" aria-label="Etapa 2"></button>
+  <button class="flow-dot" data-i="2" aria-label="Etapa 3"></button>
+  <button class="flow-dot" data-i="3" aria-label="Etapa 4"></button>
+  <button class="flow-dot" data-i="4" aria-label="Etapa 5"></button>
+  <button class="flow-dot" data-i="5" aria-label="Detalhes"></button>
+</div>
+
+<div class="flow-scroll" id="flowScroll">
+
+  <section class="flow-full" data-step="0">
+    <div class="flow-full-text">
+      <h2>Leitura do áudio</h2>
+      <p>O arquivo é decodificado via Web Audio API e dividido em janelas de tempo — entre 32 e 180, conforme a duração. Nenhuma transcrição acontece aqui: o sistema só lê o comportamento sonoro do arquivo.</p>
+    </div>
+    <div class="flow-full-visual">
+      <canvas data-anim="bars"></canvas>
+    </div>
+  </section>
+
+  <section class="flow-full" data-step="1">
+    <div class="flow-full-text">
+      <h2>Análise sonora</h2>
+      <p>RMS, picos de amplitude, cruzamentos de zero e energia por faixa de frequência — graves, médios e agudos — medidos via algoritmo de Goertzel. Cada janela de tempo vira um conjunto de números.</p>
+    </div>
+    <div class="flow-full-visual">
+      <canvas data-anim="bands"></canvas>
+    </div>
+  </section>
+
+  <section class="flow-full" data-step="2">
+    <div class="flow-full-text">
+      <h2>Parâmetros visuais</h2>
+      <p>Duração, energia, picos e espectro definem número de campos cromáticos, opacidade, perfil de cor e modo de composição. Os dados sonoros deixam de ser número e passam a ser regra visual.</p>
+    </div>
+    <div class="flow-full-visual">
+      <canvas data-anim="morph"></canvas>
+    </div>
+  </section>
+
+  <section class="flow-full" data-step="3">
+    <div class="flow-full-text">
+      <h2>Construção da pintura</h2>
+      <p>Campos de cor, manchas difusas, áreas de respiro, blur e granulação — construídos camada por camada, sem nunca fechar em contornos definidos.</p>
+    </div>
+    <div class="flow-full-visual">
+      <canvas data-anim="blobs"></canvas>
+    </div>
+  </section>
+
+  <section class="flow-full" data-step="4">
+    <div class="flow-full-text">
+      <h2>Revelação (timelapse)</h2>
+      <p>A imagem pronta não aparece de uma vez: uma máscara animada revela a composição ao longo de 10 segundos, seguindo os pontos de energia do áudio original.</p>
+    </div>
+    <div class="flow-full-visual">
+      <canvas data-anim="reveal"></canvas>
+    </div>
+  </section>
+
+  <section class="flow-full flow-full-details" data-step="5">
+    <div class="wrap">
+      <div class="section-head" style="padding:0; margin-bottom:44px;">
+        <div>
+          <span class="section-number">Detalhes técnicos</span>
+          <h2>Por trás de cada etapa</h2>
+        </div>
+      </div>
+      <div class="param-grid" style="margin:0 0 40px;">
+        <div class="param-card">
+          <div class="label">Semente numérica</div>
+          <h4>Regra + acaso</h4>
+          <p>Cada áudio gera uma semente única (nome, tamanho, duração e medidas sonoras). O mesmo áudio sempre gera a mesma imagem; áudios diferentes, sementes — e resultados — diferentes.</p>
+        </div>
+        <div class="param-card">
+          <div class="label">Perfis cromáticos</div>
+          <h4>12 paletas predefinidas</h4>
+          <p>A faixa de frequência dominante direciona o sistema para grupos de perfis frios, quentes ou claros. Ritmo, energia e silêncio ajustam saturação e brilho.</p>
+        </div>
+        <div class="param-card">
+          <div class="label">Silêncio</div>
+          <h4>Áreas de respiro</h4>
+          <p>Pausas e silêncios não são ausência de imagem — geram zonas translúcidas, quase imperceptíveis, que suavizam a densidade cromática sem criar vazios.</p>
+        </div>
+      </div>
+      <div class="palette-row" style="margin:0;">
+        <span class="palette-chip">mineral</span>
+        <span class="palette-chip">flor cromática</span>
+        <span class="palette-chip">azul crepuscular</span>
+        <span class="palette-chip">aquático frio</span>
+        <span class="palette-chip">quente solar</span>
+        <span class="palette-chip">verde terroso</span>
+        <span class="palette-chip">profundo noturno</span>
+        <span class="palette-chip">turquesa tropical</span>
+        <span class="palette-chip">coral azul</span>
+        <span class="palette-chip">cítrico</span>
+        <span class="palette-chip">rosa violeta</span>
+        <span class="palette-chip">+ 1 perfil</span>
+      </div>
+    </div>
+
+    <footer style="padding-top:70px;">
+      <div class="wrap" style="padding:0;">
+        <div>
+          <div class="credit">Anne Figueira Blumer Abi-Abib</div>
+          <div class="sub">Memorial de projeto — Bacharelado em Design · PUC-Rio · 2026 · Orientadora: Izabel Oliveira</div>
+        </div>
+        <div class="meta-right">
+          Código do sistema em p5.js<br>
+          <a href="https://editor.p5js.org/annefbaa/full/qXVGwxE4H" target="_blank" rel="noopener">editor.p5js.org →</a>
+        </div>
+      </div>
+    </footer>
+  </section>
+
+</div>
+
+<script src="sistema.js"></script>
+</body>
+</html>
